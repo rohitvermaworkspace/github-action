@@ -7,7 +7,7 @@ jobs:
 
     steps:
       - name: get-repo-code
-        run: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: validate html file
         run: test -f index.html
@@ -17,21 +17,21 @@ jobs:
 
     steps:
       - name: get-repo-code
-        run: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: validate js file
         run: test -f script.js
 
-  validae-code:
+  validate-code:
     needs: [validate-html, validate-js]
     runs-on: ubuntu-latest
 
     steps:
       - name: get-repo-code
-        run: actions/checkout@v4
+        uses: actions/checkout@v4
 
-      - name: validation js code
+      - name: validate js code
         run: node --check script.js
 
-      - name: build html file
-        run: npm htmlhint index.html
+      - name: lint html file
+        run: npx --yes htmlhint index.html
